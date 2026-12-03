@@ -11,7 +11,7 @@ import { SiteFooter } from "@/components/site-footer";
 import { WhatsappFloat } from "@/components/whatsapp-float";
 import { GlobalSpotlight } from "@/components/global-spotlight";
 
-const SITE_URL = "https://klique-oficial-website.lovable.app";
+const SITE_URL = "https://vercel.app";
 const CONTACT_EMAIL = "klique.sites@gmail.com";
 const INSTAGRAM_URL = "https://instagram.com/klique.sites";
 const WHATSAPP_URL = "https://wa.me/5515998130853";
@@ -63,10 +63,10 @@ export const Route = createFileRoute("/")({
           "@type": "FAQPage",
           mainEntity: faqs.map((f) => ({
             "@type": "Question",
-            name: f.q,
+            name: f.question,
             acceptedAnswer: {
               "@type": "Answer",
-              text: f.a,
+              text: f.answer,
             },
           })),
         }),
