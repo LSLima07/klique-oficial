@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import type {} from "@tanstack/react-start";
 
-const BASE_URL = "https://elevate-nexora-page.lovable.app";
+const BASE_URL = "https://klique-oficial-website.lovable.app";
 
 interface SitemapEntry {
   path: string;

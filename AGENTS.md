@@ -10,8 +10,8 @@
 <!-- LOVABLE:END -->
 
 - Keep conversion Hero UI in its component and segment data/WhatsApp context in a browser-safe helper; this keeps the home composition stable and business mappings independently testable.
-- Portfolio cards link directly to the live external storefront in a new tab; local demo routes and their exclusive media are removed to avoid maintaining duplicate storefronts.
-- Keep the storefront simulator in a dedicated dialog component with browser-safe preview/contact helpers; this isolates its interactive state from the home composition and enables contact-context tests.
-- Portfolio entries without supplied storefront URLs use contextual WhatsApp inquiries instead of invented links; this keeps every visible action functional.
-- Each portfolio entry exposes an optional logoUrl rendered beside its title with a thematic icon fallback; this allows client logos to be replaced without changing card layout.
+- Portfolio cards link directly to supplied live storefronts in a new tab; entries without supplied URLs use contextual WhatsApp inquiries rather than invented links.
+- Keep the optional storefront simulator in a dedicated dialog component with browser-safe preview/contact helpers; the primary Hero CTA opens the selected segment's WhatsApp message directly.
+- The main portfolio uses an asymmetric bento grid with project-specific colors and honest status labels; preview and in-development projects are never presented as completed success cases.
 - Keep the three-step process in a dedicated presentational component and commercial limits in the browser-safe plans helper so delivery and pricing rules stay independently testable.
+- Keep conversion estimates and their assumptions in a browser-safe helper with concrete tests; SSR must show final comparison values before animation starts.

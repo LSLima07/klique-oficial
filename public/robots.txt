@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://elevate-nexora-page.lovable.app/sitemap.xml
+Sitemap: https://klique-oficial-website.lovable.app/sitemap.xml

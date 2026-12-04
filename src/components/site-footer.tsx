@@ -1,9 +1,6 @@
 import { useState } from "react";
 import { Instagram, Mail, MessageCircle, X } from "lucide-react";
-import { WHATSAPP_QUOTE_URL } from "@/lib/whatsapp";
-
-const WHATSAPP_NUMBER_LABEL = "(15) 99813-0853";
-const WHATSAPP_DIRECT_URL = "https://wa.me/5515998130853";
+import { WHATSAPP_DIRECT_URL, WHATSAPP_NUMBER_LABEL, WHATSAPP_QUOTE_URL } from "@/lib/whatsapp";
 const EMAIL = "klique.sites@gmail.com";
 const INSTAGRAM_HANDLE = "@klique.sites";
 const INSTAGRAM_URL = "https://instagram.com/klique.sites";
@@ -50,7 +47,7 @@ export function SiteFooter() {
       id="contato"
       className="relative border-t border-border bg-surface"
     >
-      <div className="mx-auto max-w-6xl px-6 pt-16 pb-28 md:py-20">
+      <div className="mx-auto max-w-6xl px-6 pb-24 pt-16 md:pt-20">
         <div className="grid gap-12 md:grid-cols-3">
           {/* Coluna 1 — Marca */}
           <div className="min-w-0 space-y-4">

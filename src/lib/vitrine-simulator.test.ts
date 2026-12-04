@@ -9,7 +9,7 @@ describe("simulador", () => {
   for (const branch of SIMULATOR_BRANCHES) {
     test(`WhatsApp inclui nome e ramo ${branch.label}`, () => {
       const url = new URL(getSimulatorWhatsappUrl(" Ana & Cia ", branch.id));
-      assert.equal(url.origin + url.pathname, "https://wa.me/5515998130853");
+      assert.equal(url.origin + url.pathname, "https://wa.me/55159981308533");
       assert.equal(url.searchParams.get("text"), `Olá, Klique! Testei o simulador e quero publicar minha vitrine. Nome: Ana & Cia. Ramo: ${branch.label}. Como começamos?`);
     });
   }

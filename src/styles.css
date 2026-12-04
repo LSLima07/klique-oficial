@@ -5,8 +5,7 @@
 
 @custom-variant dark (&:is(.dark *));
 
-/* Klique design system — claro, marinho profundo e coral. */
-
+/* Klique design system — marfim editorial, marinho profundo e coral. */
 @theme inline {
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
@@ -57,10 +56,22 @@
   --color-smoked-ebony: var(--smoked-ebony);
   --color-navy: var(--navy);
   --color-coral: var(--coral);
+  --color-coral-ink: var(--coral-ink);
   --color-surface: var(--surface);
   --color-ivory: var(--ivory);
   --color-whatsapp: var(--whatsapp);
   --color-whatsapp-foreground: var(--whatsapp-foreground);
+  --color-mock-foreground: var(--mock-foreground);
+  --color-segment-delivery: var(--segment-delivery);
+  --color-segment-lojas: var(--segment-lojas);
+  --color-segment-servicos: var(--segment-servicos);
+  --color-segment-blogs: var(--segment-blogs);
+  --color-project-ultra: var(--project-ultra);
+  --color-project-ultra-accent: var(--project-ultra-accent);
+  --color-project-gelmaq: var(--project-gelmaq);
+  --color-project-ice: var(--project-ice);
+  --color-project-graciella: var(--project-graciella);
+  --color-project-boy: var(--project-boy);
   --shadow-soft: var(--shadow-soft);
   --shadow-coral: var(--shadow-coral);
   --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
@@ -70,22 +81,34 @@
 
 :root {
   --radius: 1rem;
-
-  /* Klique — claro, marinho profundo + coral. Nomes antigos viram aliases. */
-  --navy: #0b132b;
-  --coral: #ff5a3d;
-  --ivory: #fbf9f6; /* marfim */
-  --surface: #f4efe7; /* creme quente (seções alternadas) */
+  --navy: #0b192c;
+  --coral: #ff5a36;
+  --coral-ink: #a9331d;
+  --ivory: #fbf9f6;
+  --surface: #f2ede5;
   --whatsapp: #167a42;
   --whatsapp-foreground: #ffffff;
+  --mock-foreground: #ffffff;
+  --segment-delivery: #b52b75;
+  --segment-lojas: #2559c7;
+  --segment-servicos: #855637;
+  --segment-blogs: #0f7168;
+  --project-ultra: #3b164c;
+  --project-ultra-accent: #f0a6ff;
+  --project-gelmaq: #175cd3;
+  --project-ice: #eaf6ff;
+  --project-graciella: #67564d;
+  --project-boy: #173b4d;
+
+  /* Aliases preservados para componentes existentes. */
   --midnight: #fbf9f6;
-  --deep-bg: #ffffff;
-  --tech-blue: #0b132b;
-  --cyan: #ff5a3d;
-  --electric-purple: #0b132b;
-  --neon-green: #ff5a3d;
-  --mint: #ff5a3d;
-  --smoked-ebony: #ffffff;
+  --deep-bg: #fbf9f6;
+  --tech-blue: #0b192c;
+  --cyan: #ff5a36;
+  --electric-purple: #0b192c;
+  --neon-green: #ff5a36;
+  --mint: #ff5a36;
+  --smoked-ebony: #fbf9f6;
 
   --background: var(--ivory);
   --foreground: var(--navy);
@@ -94,61 +117,59 @@
   --popover: #ffffff;
   --popover-foreground: var(--navy);
   --primary: var(--coral);
-  --primary-foreground: #ffffff;
+  --primary-foreground: var(--navy);
   --secondary: var(--surface);
   --secondary-foreground: var(--navy);
   --muted: var(--surface);
-  --muted-foreground: #4b5368;
-  --accent: #fff1ee;
+  --muted-foreground: #515b6c;
+  --accent: #fbe5df;
   --accent-foreground: var(--navy);
-  --destructive: oklch(0.6 0.22 25);
+  --destructive: #b42318;
   --destructive-foreground: #ffffff;
-  --border: #e4dccf;
-  --input: #e4dccf;
-  --ring: var(--coral);
+  --border: #ded5c8;
+  --input: #cfc4b6;
+  --ring: var(--coral-ink);
   --chart-1: var(--navy);
   --chart-2: var(--coral);
-  --chart-3: #4b5368;
+  --chart-3: #515b6c;
   --chart-4: #ffb4a6;
   --chart-5: #9ca3af;
   --sidebar: var(--surface);
   --sidebar-foreground: var(--navy);
   --sidebar-primary: var(--coral);
-  --sidebar-primary-foreground: #ffffff;
+  --sidebar-primary-foreground: var(--navy);
   --sidebar-accent: var(--surface);
   --sidebar-accent-foreground: var(--navy);
-  --sidebar-border: #e5e7eb;
-  --sidebar-ring: var(--coral);
-  --shadow-soft: 0 1px 2px rgb(11 19 43 / 0.05), 0 14px 34px -14px rgb(11 19 43 / 0.16);
-  --shadow-coral: 0 10px 24px -10px rgb(255 90 61 / 0.55);
+  --sidebar-border: #ded5c8;
+  --sidebar-ring: var(--coral-ink);
+  --shadow-soft: 0 1px 2px rgb(11 25 44 / 0.05), 0 18px 40px -20px rgb(11 25 44 / 0.22);
+  --shadow-coral: 0 12px 24px -14px rgb(255 90 54 / 0.7);
 }
 
 @layer base {
-  * {
-    border-color: var(--color-border);
-  }
-
-  html {
-    scroll-behavior: smooth;
-  }
-
+  * { border-color: var(--color-border); }
+  html { scroll-behavior: smooth; }
   body {
     background-color: var(--color-background);
     color: var(--color-foreground);
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
   }
-
   h1, h2, h3, h4, h5, h6 {
     font-family: var(--font-display);
     letter-spacing: 0;
   }
 }
 
-.conversion-hero {
-  --background: var(--smoked-ebony);
-  --primary: var(--mint);
-  --ring: var(--mint);
+/* Grão sólido e sutil, sem malhas ou gradientes cobrindo as seções. */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  pointer-events: none;
+  opacity: 0.04;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.8'/%3E%3C/svg%3E");
 }
 
 @keyframes rocket-lift {
@@ -164,14 +185,8 @@
     transition: opacity 0.7s ease-out, transform 0.7s ease-out;
     will-change: opacity, transform;
   }
-  .reveal-in {
-    opacity: 1;
-    transform: translateY(0);
-  }
-  .rocket-lift {
-    display: inline-block;
-    animation: rocket-lift 450ms ease-out;
-  }
+  .reveal-in { opacity: 1; transform: translateY(0); }
+  .rocket-lift { display: inline-block; animation: rocket-lift 450ms ease-out; }
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
     .rocket-lift { animation: none; }
@@ -179,40 +194,14 @@
   }
 }
 
-/* ===== Fundo editorial: marfim + malhas radiais, alternando por seção =====
-   Regras fora de @layer vencem as utilities do Tailwind, então valem mesmo para
-   seções que ainda tenham bg-white / bg-[#F9FAFB] no próprio componente.
-   Cards continuam em branco puro (--card: #ffffff) com borda quente definida. */
-#main-content > section {
-  position: relative;
-  isolation: isolate;
+.kq-timeline-line {
+  stroke-dasharray: 0.015 0.025;
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset 1.4s cubic-bezier(0.16, 1, 0.3, 1);
 }
+.kq-timeline-line[data-active="true"] { stroke-dashoffset: 0; }
 
-#main-content > section::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-}
-
-/* Seções ímpares: marfim com malha bem suave */
-#main-content > section:nth-of-type(odd) {
-  background-color: var(--background);
-}
-#main-content > section:nth-of-type(odd)::before {
-  background:
-    radial-gradient(50% 45% at 0% 0%, rgba(56, 189, 248, 0.09), transparent 70%),
-    radial-gradient(50% 50% at 100% 100%, rgba(255, 90, 61, 0.07), transparent 70%);
-}
-
-/* Seções pares: creme quente com malha mais presente nas bordas */
-#main-content > section:nth-of-type(even) {
-  background-color: var(--surface);
-}
-#main-content > section:nth-of-type(even)::before {
-  background:
-    radial-gradient(60% 50% at 100% 0%, rgba(255, 90, 61, 0.1), transparent 70%),
-    radial-gradient(55% 60% at 0% 100%, rgba(56, 189, 248, 0.12), transparent 70%),
-    radial-gradient(40% 40% at 50% 50%, rgba(255, 90, 61, 0.04), transparent 70%);
+@media (prefers-reduced-motion: reduce) {
+  body::before { opacity: 0.025; }
+  .kq-timeline-line { stroke-dashoffset: 0; transition: none; }
 }

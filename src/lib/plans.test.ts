@@ -29,7 +29,7 @@ describe("planos", () => {
   });
   test("link do WhatsApp leva o nome do plano", () => {
     const url = decodeURIComponent(getPlanWhatsappUrl(PLANS[1])).replace(/\u00a0/g, " ");
-    assert.ok(url.includes("wa.me/5515998130853"));
+    assert.ok(url.includes("wa.me/55159981308533"));
     assert.ok(url.includes("plano Profissional & Blogs"));
     assert.ok(url.includes("R$ 250,00, taxa única"));
     assert.ok(!url.includes("/mês"));

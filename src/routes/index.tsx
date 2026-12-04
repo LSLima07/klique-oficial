@@ -9,12 +9,11 @@ import { Faq, faqs } from "@/components/faq";
 import { Pricing } from "@/components/pricing";
 import { SiteFooter } from "@/components/site-footer";
 import { WhatsappFloat } from "@/components/whatsapp-float";
-import { GlobalSpotlight } from "@/components/global-spotlight";
+import { WHATSAPP_DIRECT_URL, WHATSAPP_NUMBER } from "@/lib/whatsapp";
 
-const SITE_URL = "https://vercel.app";
+const SITE_URL = "https://klique-oficial-website.lovable.app";
 const CONTACT_EMAIL = "klique.sites@gmail.com";
 const INSTAGRAM_URL = "https://instagram.com/klique.sites";
-const WHATSAPP_URL = "https://wa.me/5515998130853";
 
 export const Route = createFileRoute("/")({
   component: Index,
@@ -38,22 +37,21 @@ export const Route = createFileRoute("/")({
           "@context": "https://schema.org",
           "@type": "LocalBusiness",
           name: "Klique - Agência de Desenvolvimento Web e SEO Local",
-          description:
-            "Criação de sites de alta conversão, landing pages e presença no Google para comércios e empresas locais.",
+          description: "Criação de sites de alta conversão, landing pages e presença no Google para comércios e empresas locais.",
           url: SITE_URL,
           logo: `${SITE_URL}/favicon.png`,
           areaServed: "Itapetininga, Angatuba e Região (São Paulo)",
-          telephone: "+5515998130853",
+          telephone: `+${WHATSAPP_NUMBER}`,
           email: CONTACT_EMAIL,
           priceRange: "$$",
           contactPoint: {
             "@type": "ContactPoint",
             contactType: "customer service",
-            telephone: "+5515998130853",
+            telephone: `+${WHATSAPP_NUMBER}`,
             email: CONTACT_EMAIL,
             availableLanguage: ["Portuguese"],
           },
-          sameAs: [WHATSAPP_URL, INSTAGRAM_URL],
+          sameAs: [WHATSAPP_DIRECT_URL, INSTAGRAM_URL],
         }),
       },
       {
@@ -61,13 +59,10 @@ export const Route = createFileRoute("/")({
         children: JSON.stringify({
           "@context": "https://schema.org",
           "@type": "FAQPage",
-          mainEntity: faqs.map((f) => ({
+          mainEntity: faqs.map((faq) => ({
             "@type": "Question",
-            name: f.question,
-            acceptedAnswer: {
-              "@type": "Answer",
-              text: f.answer,
-            },
+            name: faq.question,
+            acceptedAnswer: { "@type": "Answer", text: faq.answer },
           })),
         }),
       },
@@ -78,13 +73,9 @@ export const Route = createFileRoute("/")({
 function Index() {
   return (
     <div className="min-h-screen bg-background text-foreground">
-      <a
-        href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-full focus:bg-primary focus:px-5 focus:py-3 focus:text-sm focus:font-semibold focus:text-primary-foreground focus:outline-none focus:ring-2 focus:ring-cyan"
-      >
+      <a href="#main-content" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-full focus:bg-primary focus:px-5 focus:py-3 focus:text-sm focus:font-semibold focus:text-primary-foreground focus:outline-none focus:ring-2 focus:ring-ring">
         Pular para o conteúdo principal
       </a>
-      <GlobalSpotlight />
       <SiteHeader />
       <main id="main-content" tabIndex={-1}>
         <Hero />
