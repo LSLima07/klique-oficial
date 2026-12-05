@@ -29,13 +29,13 @@ export function SiteHeader() {
         <nav className="hidden items-center gap-8 md:flex">
           <a
             href="#orcamento"
-            className="text-sm text-muted-foreground transition-colors hover:text-foreground"
+            className="inline-flex min-h-11 items-center text-sm text-muted-foreground transition-colors hover:text-foreground"
           >
             Planos
           </a>
           <a
             href="#portfolio"
-            className="text-sm text-muted-foreground transition-colors hover:text-foreground"
+            className="inline-flex min-h-11 items-center text-sm text-muted-foreground transition-colors hover:text-foreground"
           >
             Portfólio
           </a>
@@ -43,13 +43,13 @@ export function SiteHeader() {
             href={WHATSAPP_QUOTE_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="text-sm text-muted-foreground transition-colors hover:text-foreground"
+            className="inline-flex min-h-11 items-center text-sm text-muted-foreground transition-colors hover:text-foreground"
           >
             Contato
           </a>
         </nav>
 
-        <Button asChild className="h-auto shrink-0 rounded-full px-4 py-2 text-xs font-semibold shadow-coral transition-transform active:scale-95 sm:text-sm">
+        <Button asChild className="h-auto min-h-11 shrink-0 rounded-full px-4 py-2 text-xs font-semibold shadow-coral transition-transform active:scale-95 sm:text-sm">
         <a
           href={WHATSAPP_QUOTE_URL}
           target="_blank"

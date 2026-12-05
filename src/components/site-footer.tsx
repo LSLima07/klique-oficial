@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Instagram, Mail, MessageCircle, X } from "lucide-react";
+import { Button } from "@/components/ui/button";
 import { WHATSAPP_DIRECT_URL, WHATSAPP_NUMBER_LABEL, WHATSAPP_QUOTE_URL } from "@/lib/whatsapp";
 const EMAIL = "klique.sites@gmail.com";
 const INSTAGRAM_HANDLE = "@klique.sites";
@@ -45,7 +46,7 @@ export function SiteFooter() {
   return (
     <footer
       id="contato"
-      className="relative border-t border-border bg-surface"
+      className="klique-footer relative border-t border-border bg-navy text-ivory"
     >
       <div className="mx-auto max-w-6xl px-6 pb-24 pt-16 md:pt-20">
         <div className="grid gap-12 md:grid-cols-3">
@@ -53,13 +54,13 @@ export function SiteFooter() {
           <div className="min-w-0 space-y-4">
             <div className="flex items-center font-logo text-2xl font-bold tracking-tight">
               <span className="text-foreground">Klique</span>
-              <span className="ml-0.5 text-cyan">.</span>
+              <span className="ml-0.5 text-primary">.</span>
             </div>
             <p className="max-w-xs text-sm text-muted-foreground">
               <strong className="font-semibold text-foreground">Klique • Soluções Digitais em Angatuba.</strong>{" "}
               Transformando o comércio local com tecnologia humana.
             </p>
-            <p className="text-xs text-muted-foreground/70">
+            <p className="text-xs text-muted-foreground">
               © 2026 Klique. Todos os direitos reservados.
             </p>
           </div>
@@ -74,7 +75,7 @@ export function SiteFooter() {
                 <li key={link.label}>
                   <a
                     href={link.href}
-                    className="text-sm text-muted-foreground transition-colors hover:text-cyan"
+                    className="inline-flex min-h-11 items-center text-sm text-muted-foreground transition-colors hover:text-foreground"
                   >
                     {link.label}
                   </a>
@@ -95,23 +96,23 @@ export function SiteFooter() {
                     href={href}
                     {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
                     aria-label={`${label}: ${text}${external ? " (abre em nova aba)" : ""}`}
-                    className="group inline-flex max-w-full items-center gap-2 break-all text-sm text-muted-foreground transition-colors hover:text-foreground"
+                    className="group inline-flex min-h-11 max-w-full items-center gap-2 break-all text-sm text-muted-foreground transition-colors hover:text-foreground"
                   >
-                    <Icon aria-hidden="true" className="h-4 w-4 shrink-0 text-cyan transition-transform duration-200 group-hover:scale-110" />
+                    <Icon aria-hidden="true" className="h-4 w-4 shrink-0 text-primary transition-transform duration-200 group-hover:scale-110" />
                     {text}
                   </a>
                 </li>
               ))}
             </ul>
             <div>
-              <a
+              <Button asChild className="h-auto min-h-11 rounded-full"><a
                 href={WHATSAPP_QUOTE_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="kq-shimmer inline-flex items-center gap-2 rounded-full bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground transition-all hover:shadow-[0_0_28px_-4px_var(--neon-green)] active:scale-[0.98]"
+                className="kq-shimmer inline-flex items-center gap-2 rounded-full bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground transition-transform hover:shadow-[0_0_28px_-4px_var(--neon-green)] active:scale-[0.98]"
               >
                 Solicitar Orçamento
-              </a>
+              </a></Button>
             </div>
             <div className="flex items-center gap-3 pt-1">
               {socials.map(({ label, href, icon: Icon }) => (
@@ -121,7 +122,7 @@ export function SiteFooter() {
                   aria-label={label}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-foreground/10 bg-foreground/[0.02] text-muted-foreground transition-all hover:-translate-y-0.5 hover:border-cyan/40 hover:text-cyan hover:shadow-[0_0_24px_-6px_var(--cyan)] active:scale-95"
+                  className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-foreground/10 bg-foreground/[0.02] text-muted-foreground transition-transform hover:-translate-y-0.5 hover:border-cyan/40 hover:text-foreground hover:shadow-[0_0_24px_-6px_var(--cyan)] active:scale-95"
                 >
                   <Icon aria-hidden="true" className="h-4 w-4" />
                 </a>
@@ -131,23 +132,24 @@ export function SiteFooter() {
         </div>
 
         <div className="mt-14 flex flex-col items-start justify-between gap-4 border-t border-foreground/5 pt-6 md:flex-row md:items-center">
-          <p className="text-xs text-muted-foreground/70">
+          <p className="text-xs text-muted-foreground">
             Feito com cuidado para negócios que querem crescer.
           </p>
           <div className="grid w-full grid-cols-2 items-center gap-4 sm:flex sm:w-auto sm:gap-6">
             <a
               href="#"
-              className="text-xs text-muted-foreground transition-colors hover:text-foreground"
+              className="inline-flex min-h-11 items-center text-xs text-muted-foreground hover:text-foreground"
             >
               Termos de Uso
             </a>
-            <button
+            <Button
+              variant="ghost"
               type="button"
               onClick={() => setPrivacyOpen(true)}
-              className="text-left text-xs text-muted-foreground transition-colors hover:text-cyan"
+              className="h-auto min-h-11 justify-start whitespace-normal px-0 text-left text-xs text-muted-foreground hover:bg-transparent"
             >
               Política de Privacidade
-            </button>
+            </Button>
           </div>
         </div>
       </div>
@@ -160,18 +162,19 @@ export function SiteFooter() {
           className="fixed inset-0 z-[60] flex items-center justify-center p-4"
         >
           <div
-            className="absolute inset-0 bg-background/80 backdrop-blur-sm"
+            className="absolute inset-0 bg-navy/80 backdrop-blur-sm"
             onClick={() => setPrivacyOpen(false)}
           />
-          <div className="relative max-h-[80vh] w-full max-w-lg overflow-y-auto rounded-3xl border border-foreground/10 bg-[var(--midnight)] p-7 shadow-[0_0_60px_-20px_var(--cyan)]">
-            <button
+          <div className="relative max-h-[80vh] w-full max-w-lg overflow-y-auto rounded-3xl border border-foreground/10 bg-navy p-7 shadow-[0_0_60px_-20px_var(--cyan)]">
+            <Button
+              variant="ghost"
               type="button"
               onClick={() => setPrivacyOpen(false)}
               aria-label="Fechar"
-              className="absolute right-5 top-5 text-muted-foreground transition-colors hover:text-cyan"
+              className="absolute right-3 top-3 h-11 w-11 text-muted-foreground hover:bg-transparent hover:text-foreground"
             >
               <X className="h-5 w-5" />
-            </button>
+            </Button>
             <h2
               id="privacy-title"
               className="font-display text-xl font-bold text-foreground"
@@ -199,7 +202,7 @@ export function SiteFooter() {
                 <strong className="text-foreground/90">Seus direitos:</strong>{" "}
                 você pode solicitar a qualquer momento o acesso, a correção ou a
                 exclusão dos seus dados pelo e-mail{" "}
-                <a href={`mailto:${EMAIL}`} className="text-cyan">
+                <a href={`mailto:${EMAIL}`} className="text-primary">
                   {EMAIL}
                 </a>{" "}
                 ou pelo WhatsApp{" "}
@@ -207,7 +210,7 @@ export function SiteFooter() {
                   href={WHATSAPP_DIRECT_URL}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-cyan"
+                  className="text-primary"
                 >
                   {WHATSAPP_NUMBER_LABEL}
                 </a>

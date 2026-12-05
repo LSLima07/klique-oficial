@@ -10,7 +10,7 @@ export function getConversionEstimate(orders: number) {
   return {
     orders: safeOrders,
     minutesSaved: safeOrders * MINUTES_SAVED_PER_ORDER,
-    appFeesAvoided: safeOrders * AVERAGE_TICKET * (APP_FEE_PERCENT / 100),
+    appFeesAvoided: Math.round(safeOrders * AVERAGE_TICKET * APP_FEE_PERCENT) / 100,
   };
 }
 

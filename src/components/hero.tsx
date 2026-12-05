@@ -3,13 +3,14 @@ import { ArrowRight, Check, MessageCircle, Plus, Rocket, ShoppingBag } from "luc
 import { Button } from "@/components/ui/button";
 import {
   HERO_SEGMENTS,
-  getHeroPreview,
   getHeroSegment,
   getHeroWhatsappUrl,
   type HeroSegmentId,
 } from "@/lib/hero-segments";
 import { Reveal } from "@/hooks/use-reveal";
 import { SquiggleText } from "@/components/squiggle-text";
+import shakeImage from "@/assets/shakes-preview.webp.asset.json";
+import toysImage from "@/assets/toys-preview.webp.asset.json";
 
 const AUTOPLAY_MS = 5000;
 
@@ -30,7 +31,7 @@ export function NicheQuickSelector({ selectedSegment, onSelect, previewId }: Nic
 
   return (
     <fieldset className="w-full min-w-0 border-0 p-0">
-      <legend className="mb-3 w-full text-center text-sm font-semibold text-muted-foreground lg:text-left">
+      <legend className="mb-3 w-full text-center text-sm font-semibold text-muted-foreground md:text-left">
         Qual é o seu negócio?
       </legend>
       <div className="grid grid-cols-2 gap-2">
@@ -82,16 +83,16 @@ function PreviewMessage({ text, show = true }: { text: string; show?: boolean })
 
 function MockButton({ children, onClick, pressed, label }: { children: ReactNode; onClick?: () => void; pressed?: boolean; label?: string }) {
   return (
-    <button
+    <Button
       type="button"
+      variant="ghost"
       onClick={onClick}
       aria-label={label}
       aria-pressed={pressed}
-      className="min-h-11 rounded-xl px-3 text-xs font-bold text-mock-foreground transition-transform duration-150 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 motion-reduce:transition-none"
-      style={{ backgroundColor: "var(--mock-accent)", opacity: pressed === false ? 0.58 : 1 }}
+      className="mock-action min-h-11 rounded-xl px-3 text-xs font-bold transition-transform duration-150 active:scale-95 focus-visible:ring-2 motion-reduce:transition-none"
     >
       {children}
-    </button>
+    </Button>
   );
 }
 
@@ -110,19 +111,21 @@ function DeliveryPreview() {
       <div className="space-y-2 px-3">
         {items.map((item) => (
           <div key={item} className="flex items-center gap-3 rounded-2xl border border-border bg-background p-3">
+            <img src={shakeImage.url} alt="" loading="lazy" width={44} height={56} className="h-14 w-11 shrink-0 rounded-lg object-cover" />
             <div className="min-w-0 flex-1">
               <p className="text-xs font-bold leading-snug">{item}</p>
               <p className="mt-1 text-[11px] text-muted-foreground">500 ml • R$ 25,00</p>
             </div>
-            <button
+            <Button
+              variant="ghost"
               type="button"
               onClick={() => setCount((value) => value + 1)}
               aria-label={`Adicionar ${item}`}
               className="grid size-11 shrink-0 place-items-center rounded-full text-mock-foreground transition-transform active:scale-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-              style={{ backgroundColor: "var(--mock-accent)" }}
+              data-mock-action="true"
             >
               <Plus aria-hidden="true" className="size-5" />
-            </button>
+            </Button>
           </div>
         ))}
       </div>
@@ -148,7 +151,7 @@ function ProductsPreview() {
       <ul className="grid grid-cols-3 gap-2 px-3">
         {["Fralda Huggies", "Kit presente", "Carrinho"].map((product, index) => (
           <li key={product} className="rounded-xl border border-border bg-background p-2 text-center">
-            <span className="mx-auto block h-10 w-full rounded-lg bg-accent" aria-hidden="true" />
+            <img src={toysImage.url} alt="" loading="lazy" width={72} height={56} className="h-14 w-full rounded-lg object-cover" />
             <p className="mt-2 text-[10px] font-bold leading-tight">{product}</p>
             <p className="mt-1 text-[10px] text-muted-foreground">R$ {["89,90", "59,90", "79,90"][index]}</p>
           </li>
@@ -183,7 +186,8 @@ function ServicesPreview() {
       </div>
       <div className="mt-3 space-y-2 px-3">
         {["sobrancelha", "escova", "manicure"].map((option) => (
-          <button
+          <Button
+            variant="ghost"
             key={option}
             type="button"
             aria-pressed={service === option}
@@ -191,7 +195,7 @@ function ServicesPreview() {
             className="flex min-h-11 w-full items-center justify-between rounded-xl border border-border bg-background px-3 text-left text-xs font-semibold capitalize aria-pressed:border-primary aria-pressed:bg-accent"
           >
             {option}<Check aria-hidden="true" className={service === option ? "size-4 text-coral-ink" : "invisible size-4"} />
-          </button>
+          </Button>
         ))}
       </div>
       <PreviewMessage text={`Olá! Quero agendar ${service} para quinta à ${period}.`} />
@@ -232,7 +236,7 @@ function LiveStorefrontPreview({ segment, previewId }: { segment: HeroSegmentId;
       className="relative"
     >
       <PhoneFrame>
-        <div id={previewId} key={segment} role="status" aria-live="polite" aria-atomic="true" className="animate-in fade-in slide-in-from-bottom-2 duration-[250ms] motion-reduce:animate-none">
+        <div id={previewId} key={segment} aria-label={`Demonstração: ${current.label}`} className="animate-in fade-in slide-in-from-bottom-2 duration-[250ms] motion-reduce:animate-none">
           {segment === "delivery" && <DeliveryPreview />}
           {segment === "lojas" && <ProductsPreview />}
           {segment === "servicos" && <ServicesPreview />}
@@ -274,18 +278,18 @@ export function Hero() {
   return (
     <section
       aria-labelledby={headingId}
-      onPointerDownCapture={() => setPaused(true)}
-      onFocusCapture={() => setPaused(true)}
+      onPointerDownCapture={(event) => { if (!(event.target instanceof Element && event.target.closest('[data-playback]'))) setPaused(true); }}
+      onFocusCapture={(event) => { if (!(event.target instanceof Element && event.target.closest('[data-playback]'))) setPaused(true); }}
       className="relative isolate overflow-hidden bg-background text-foreground"
     >
-      <div className="mx-auto grid max-w-7xl items-center gap-12 px-4 pb-20 pt-24 sm:px-6 lg:grid-cols-[1.08fr_.92fr] lg:gap-16 lg:pb-24 lg:pt-24">
-        <div className="min-w-0 text-center lg:text-left">
+      <div className="mx-auto grid max-w-7xl items-center gap-12 px-4 pb-14 pt-24 sm:px-6 md:grid-cols-[1.15fr_.85fr] md:gap-10 lg:gap-16 lg:pb-16">
+        <div className="min-w-0 text-center md:text-left">
           <h1
             id={headingId}
             className="text-balance font-display text-4xl font-extrabold leading-[1.08] tracking-tight animate-in fade-in slide-in-from-bottom-6 duration-700 motion-reduce:animate-none sm:text-5xl lg:text-[3.45rem]"
           >
             O estoque ou cardápio da sua loja direto no{" "}
-            <span className="text-primary"><SquiggleText>WhatsApp</SquiggleText> do seu cliente.</span>{" "}
+            <span className="text-coral-ink"><SquiggleText>WhatsApp</SquiggleText> do seu cliente.</span>{" "}
             Sem complicação.
           </h1>
 
@@ -297,11 +301,11 @@ export function Hero() {
             Criamos sua vitrine em até 5 dias úteis, organizamos seus produtos e deixamos cada pedido pronto para você só responder.
           </Reveal>
 
-          <Reveal delay={260} className="mt-8 w-full max-w-xl lg:max-w-none">
+          <Reveal delay={260} className="mx-auto mt-8 w-full max-w-xl md:mx-0 lg:max-w-none">
             <NicheQuickSelector selectedSegment={selectedSegment} onSelect={selectSegment} previewId={previewId} />
           </Reveal>
 
-          <Reveal delay={340} className="mt-7 flex flex-col items-center gap-3 sm:flex-row sm:justify-center lg:justify-start">
+          <Reveal delay={340} className="mt-7 flex flex-col items-center gap-3 sm:flex-row sm:justify-center md:justify-start">
             <Button asChild size="lg" className="kq-shimmer h-auto min-h-14 w-full max-w-sm whitespace-normal rounded-full px-6 py-4 text-base font-extrabold shadow-coral transition-transform active:scale-95 sm:w-auto">
               <a href={getHeroWhatsappUrl(selectedSegment)} target="_blank" rel="noopener noreferrer">
                 <Rocket aria-hidden="true" className="size-5" />
@@ -310,22 +314,22 @@ export function Hero() {
               </a>
             </Button>
           </Reveal>
-          <p className="mt-3 text-xs leading-relaxed text-muted-foreground">
-            Mensagem pronta para {getHeroSegment(selectedSegment).label}: “{getHeroPreview(selectedSegment)}”
-          </p>
         </div>
 
         <Reveal from="right" delay={180} className="min-w-0">
           <LiveStorefrontPreview segment={selectedSegment} previewId={previewId} />
           <div className="mx-auto mt-4 flex max-w-[320px] items-center justify-between gap-3">
-            <p className="text-xs leading-relaxed text-muted-foreground">Toque nos controles: esta demonstração funciona de verdade.</p>
-            <button
+            <p className="text-xs font-semibold text-muted-foreground">{getHeroSegment(selectedSegment).label}</p>
+            <Button
+              variant="outline"
+              data-playback="true"
+              disabled={reducedMotion}
               type="button"
               onClick={() => setPaused((value) => !value)}
               className="min-h-11 shrink-0 rounded-full border border-border px-3 text-xs font-semibold text-foreground transition-transform active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             >
               {reducedMotion ? "Manual" : paused ? "Retomar" : "Pausar"}
-            </button>
+            </Button>
           </div>
         </Reveal>
       </div>

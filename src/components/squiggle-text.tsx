@@ -22,7 +22,7 @@ export function SquiggleText({ children }: { children: ReactNode }) {
         <path
           d="M2 8 C 28 2, 52 12, 82 6 S 132 2, 160 7 S 190 10, 198 4"
           pathLength={1}
-          stroke="#FF5A3D"
+          stroke="var(--primary)"
           strokeWidth={4}
           strokeLinecap="round"
           vectorEffect="non-scaling-stroke"

@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { ChevronDown } from "lucide-react";
 import { Reveal } from "../hooks/use-reveal.tsx";
+import { Button } from "@/components/ui/button";
 
 export const faqs = [
   {
@@ -29,14 +30,14 @@ export function Faq() {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   return (
-    <section id="faq" className="py-20 bg-white">
+    <section id="faq" className="py-20 bg-background">
       <div className="max-w-3xl mx-auto px-4 sm:px-6">
         <Reveal>
           <div className="text-center mb-12">
-            <span className="inline-block px-3 py-1 rounded-full text-xs font-semibold bg-[#FF5A3D]/10 text-[#FF5A3D] mb-3">
+            <span className="inline-block text-xs font-semibold text-coral-ink mb-3">
               Dúvidas Frequentes
             </span>
-            <h2 className="text-3xl font-bold text-[#0B132B]">
+            <h2 className="text-3xl font-extrabold text-foreground">
               Tudo o que você precisa saber
             </h2>
           </div>
@@ -47,21 +48,24 @@ export function Faq() {
             const isOpen = openIndex === idx;
             return (
               <Reveal key={idx} delay={idx * 80}>
-                <div className="border border-slate-200/80 rounded-2xl overflow-hidden bg-[#F9FAFB]/60 transition-colors">
-                  <button
+                <div className="border-b border-border overflow-hidden">
+                  <Button
+                    variant="ghost"
                     type="button"
+                    aria-expanded={isOpen}
+                    aria-controls={`faq-answer-${idx}`}
                     onClick={() => setOpenIndex(isOpen ? null : idx)}
-                    className="w-full flex items-center justify-between p-5 text-left font-semibold text-[#0B132B] hover:bg-slate-100/50 transition-colors"
+                    className="h-auto min-h-14 w-full flex items-center justify-between gap-4 whitespace-normal rounded-none py-5 text-left font-semibold text-foreground"
                   >
                     <span>{item.question}</span>
                     <ChevronDown
-                      className={`w-5 h-5 text-[#FF5A3D] shrink-0 transition-transform duration-200 ${
+                      className={`w-5 h-5 text-coral-ink shrink-0 transition-transform duration-200 ${
                         isOpen ? "rotate-180" : ""
                       }`}
                     />
-                  </button>
+                  </Button>
                   {isOpen && (
-                    <div className="px-5 pb-5 text-slate-600 text-sm leading-relaxed border-t border-slate-100 pt-3">
+                    <div id={`faq-answer-${idx}`} className="px-4 pb-5 text-muted-foreground text-sm leading-relaxed pt-3">
                       {item.answer}
                     </div>
                   )}

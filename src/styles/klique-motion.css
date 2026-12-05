@@ -2,8 +2,8 @@
 
 /* ---------- Reveal dramático ao rolar ---------- */
 .kq-reveal {
-  opacity: 0;
-  transform: translate3d(0, 32px, 0) scale(0.98);
+  opacity: 1;
+  transform: none;
   transition:
     opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1),
     transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
@@ -12,13 +12,13 @@
 
 /* Variantes de direção: <Reveal from="left" | "right" | "scale"> */
 .kq-reveal[data-from="left"] {
-  transform: translate3d(-48px, 0, 0) scale(0.98);
+  --reveal-x: -24px;
 }
 .kq-reveal[data-from="right"] {
-  transform: translate3d(48px, 0, 0) scale(0.98);
+  --reveal-x: 24px;
 }
 .kq-reveal[data-from="scale"] {
-  transform: translate3d(0, 16px, 0) scale(0.94);
+  --reveal-x: 0px;
 }
 
 /* Precisa vir DEPOIS das variantes (mesma especificidade) */
@@ -26,12 +26,13 @@
   opacity: 1;
   transform: translate3d(0, 0, 0) scale(1);
   will-change: auto;
+  animation: kq-reveal-enter .65s ease-out;
 }
 
 /* ---------- Cascata: <Reveal stagger> faz cada filho entrar em sequência ---------- */
 .kq-stagger > * {
-  opacity: 0;
-  transform: translate3d(0, 32px, 0) scale(0.98);
+  opacity: 1;
+  transform: none;
   transition:
     opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1),
     transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
@@ -42,6 +43,11 @@
   opacity: 1;
   transform: translate3d(0, 0, 0) scale(1);
   will-change: auto;
+  animation: kq-reveal-enter .65s ease-out;
+}
+@keyframes kq-reveal-enter {
+  from { opacity: .45; transform: translate3d(var(--reveal-x, 0px), 16px, 0); }
+  to { opacity: 1; transform: none; }
 }
 .kq-stagger > :nth-child(1) { --kq-i: 0; }
 .kq-stagger > :nth-child(2) { --kq-i: 1; }
@@ -54,8 +60,8 @@
 
 /* ---------- Deslize lateral (números e barras dos gráficos) ---------- */
 .kq-slide {
-  opacity: 0;
-  transform: translate3d(var(--kq-sx, -32px), 0, 0);
+  opacity: 1;
+  transform: none;
   transition:
     opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1),
     transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
@@ -70,8 +76,7 @@
 /* ---------- Sublinhado orgânico animado (desenha o traço) ---------- */
 .kq-squiggle path {
   stroke-dasharray: 1;
-  stroke-dashoffset: 1;
-  transition: stroke-dashoffset 0.9s cubic-bezier(0.65, 0, 0.35, 1) 0.25s;
+  stroke-dashoffset: 0;
 }
 .kq-squiggle[data-visible="true"] path {
   stroke-dashoffset: 0;
@@ -171,11 +176,13 @@
     opacity: 1;
     transform: none;
     transition: none;
+    animation: none;
   }
   .kq-stagger > * {
     opacity: 1;
     transform: none;
     transition: none;
+    animation: none !important;
   }
   .kq-slide {
     opacity: 1;

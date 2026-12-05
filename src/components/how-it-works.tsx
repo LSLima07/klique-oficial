@@ -42,7 +42,7 @@ export function HowItWorks() {
           <ol className="relative grid gap-12 md:grid-cols-[1fr_1.15fr_.85fr] md:gap-10">
             {steps.map((step) => (
               <li key={step.number} className={`min-w-0 ${step.offset}`}>
-                <span aria-hidden="true" className="block font-display text-[120px] font-extrabold leading-[.8] tracking-[-0.08em] text-primary">
+                <span aria-hidden="true" className="block font-display text-[120px] font-extrabold leading-[.8] text-primary">
                   {step.number}
                 </span>
                 <span className="sr-only">Passo {step.number}</span>

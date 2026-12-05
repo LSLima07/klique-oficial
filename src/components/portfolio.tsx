@@ -3,6 +3,7 @@ import { Reveal } from "@/hooks/use-reveal";
 import { Button } from "@/components/ui/button";
 import { SquiggleText } from "@/components/squiggle-text";
 import { buildWhatsappUrl } from "@/lib/whatsapp";
+import ultraPreview from "@/assets/ultra-site-preview.webp.asset.json";
 
 type ProjectId = "ultra" | "gelmaq" | "graciella" | "boy";
 
@@ -76,7 +77,7 @@ function ProjectMockup({ id }: { id: ProjectId }) {
     <div
       aria-hidden="true"
       className={`pointer-events-none absolute -bottom-8 -right-5 overflow-hidden rounded-t-2xl border border-ivory/25 bg-card text-navy shadow-soft transition-transform duration-300 ease-out group-hover:-translate-y-3 motion-reduce:transition-none ${
-        horizontal ? "h-40 w-[72%] md:-right-2 md:h-48 md:w-[43%]" : id === "ultra" ? "h-64 w-[76%] sm:w-[64%]" : "h-40 w-[68%]"
+        horizontal ? "h-40 w-[72%] md:-right-2 md:h-48 md:w-[43%]" : id === "ultra" ? "h-72 w-[90%] md:h-[430px] md:w-[94%]" : "h-40 w-[75%]"
       }`}
     >
       <div className="flex h-7 items-center gap-1.5 border-b border-border px-3">
@@ -85,34 +86,29 @@ function ProjectMockup({ id }: { id: ProjectId }) {
         <span className="size-1.5 rounded-full bg-border" />
       </div>
       {id === "ultra" && (
-        <div className="p-4">
-          <div className="h-3 w-24 rounded-full bg-project-ultra" />
-          <div className="mt-4 grid grid-cols-2 gap-2">
-            <div className="h-24 rounded-xl bg-project-ultra-accent" />
-            <div className="space-y-2 pt-1"><div className="h-2 w-full rounded-full bg-border" /><div className="h-2 w-3/4 rounded-full bg-border" /><div className="mt-5 h-8 rounded-full bg-project-ultra" /></div>
-          </div>
-        </div>
+        <img src={ultraPreview.url} alt="" loading="lazy" width={1100} height={800} className="h-full w-full object-cover object-top" />
       )}
       {id === "gelmaq" && (
         <div className="p-4">
-          <div className="h-3 w-20 rounded-full bg-project-gelmaq" />
-          <div className="mt-4 grid grid-cols-3 gap-2">
-            {[0, 1, 2].map((item) => <div key={item} className="h-16 rounded-lg bg-project-ice" />)}
+          <p className="text-xs font-extrabold text-project-gelmaq">GELMAQ</p>
+          <p className="mt-1 text-[10px] font-semibold">Qual equipamento precisa de cuidado?</p>
+          <div className="mt-3 grid grid-cols-3 gap-2">
+            {["Geladeira", "Freezer", "Ar-condicionado"].map((item) => <div key={item} className="grid h-12 place-items-center rounded-lg bg-project-ice p-1 text-center text-[8px] font-semibold">{item}</div>)}
           </div>
           <div className="mt-3 h-7 w-28 rounded-full bg-project-gelmaq" />
         </div>
       )}
       {id === "graciella" && (
         <div className="p-4">
-          <div className="h-3 w-24 rounded-full bg-project-graciella" />
-          <div className="mt-4 flex gap-2"><div className="h-8 flex-1 rounded-lg bg-surface" /><div className="h-8 flex-1 rounded-lg bg-project-graciella" /></div>
-          <div className="mt-3 space-y-2"><div className="h-2 w-full rounded-full bg-border" /><div className="h-2 w-2/3 rounded-full bg-border" /></div>
+          <p className="text-xs font-extrabold text-project-graciella">Graciella Silva</p>
+          <p className="mt-1 text-[10px]">Um momento só seu.</p>
+          <div className="mt-3 flex gap-2"><div className="flex h-8 flex-1 items-center justify-center rounded-lg bg-surface text-[10px]">Manhã</div><div className="flex h-8 flex-1 items-center justify-center rounded-lg bg-project-graciella text-[10px] text-ivory">Tarde</div></div>
         </div>
       )}
       {id === "boy" && (
         <div className="p-4">
-          <div className="flex items-center justify-between"><div className="h-3 w-20 rounded-full bg-project-boy" /><div className="h-6 w-16 rounded-full bg-primary" /></div>
-          <div className="mt-4 grid grid-cols-3 gap-2">{[0, 1, 2].map((item) => <div key={item} className="h-20 rounded-lg bg-surface" />)}</div>
+          <div className="flex items-center justify-between"><p className="text-xs font-extrabold">Loja do Boy</p><span className="rounded-full bg-primary px-2 py-1 text-[9px]">WhatsApp</span></div>
+          <div className="mt-4 grid grid-cols-3 gap-2">{["Bebidas", "Importados", "Ofertas"].map((item) => <div key={item} className="grid h-20 place-items-center rounded-lg bg-surface text-[10px] font-bold">{item}</div>)}</div>
         </div>
       )}
     </div>
@@ -127,7 +123,7 @@ function ProjectCard({ project }: { project: Project }) {
     <article
       className={`group relative w-[86vw] max-w-[390px] shrink-0 snap-center overflow-hidden rounded-3xl transition-transform duration-300 hover:-translate-y-1.5 motion-reduce:transition-none motion-reduce:hover:transform-none md:w-auto md:max-w-none ${project.layout} ${project.theme}`}
     >
-      <div className={`relative z-10 flex h-full flex-col p-7 ${horizontal ? "pb-48 md:max-w-[52%] md:pb-8" : "pb-52"} ${project.id === "ultra" ? "sm:p-9 sm:pb-64" : ""}`}>
+      <div className={`relative z-10 flex h-full flex-col p-7 ${horizontal ? "pb-48 md:max-w-[52%] md:pb-8" : "pb-44"} ${project.id === "ultra" ? "sm:p-9 pb-72 sm:pb-[460px]" : ""}`}>
         <span className="w-fit rounded-full border border-ivory/25 bg-ivory/10 px-3 py-1.5 text-xs font-semibold text-ivory">{project.status}</span>
         <h3 className="mt-6 max-w-md font-display text-2xl font-extrabold leading-tight sm:text-3xl">{project.name}</h3>
         <p className="mt-3 max-w-md text-sm leading-relaxed text-ivory/75">{project.description}</p>

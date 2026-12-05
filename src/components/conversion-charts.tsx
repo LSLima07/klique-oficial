@@ -68,9 +68,9 @@ function Fill({
       className={`absolute inset-y-0 ${from === "left" ? "left-0 origin-left" : "right-0 origin-right"} rounded-full transition-transform duration-1000 ease-out ${className}`}
       style={{
         width: `${Math.max(percent, 1.5)}%`,
-        transform: `scaleX(${active ? 1 : 0})`,
-        transitionDelay: `${delay}ms`,
+        animationDelay: `${delay}ms`,
       }}
+      data-active={active}
     />
   );
 }
@@ -166,7 +166,7 @@ function SavingsCalculator() {
   const estimate = getConversionEstimate(orders);
 
   return (
-    <div className="mt-8 rounded-3xl border border-ivory/20 bg-ivory/[0.06] p-6 sm:p-8">
+    <div className="mt-10 border-t border-ivory/20 py-8">
       <div className="grid gap-8 lg:grid-cols-[.85fr_1.15fr] lg:items-center">
         <div>
           <label htmlFor={id} className="font-display text-xl font-extrabold text-ivory">

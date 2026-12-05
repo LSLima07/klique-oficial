@@ -38,7 +38,7 @@ export function useReveal<T extends HTMLElement = HTMLDivElement>({
 
     const io = new IntersectionObserver(
       ([entry]) => {
-        if (entry.isIntersecting) {
+        if (entry?.isIntersecting) {
           setVisible(true);
           if (once) io.disconnect();
         } else if (!once) {
